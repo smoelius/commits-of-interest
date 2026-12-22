@@ -1,6 +1,7 @@
 use anyhow::{Result, bail, ensure};
 use assert_cmd::assert::OutputAssertExt;
 use std::{
+    env,
     ffi::OsStr,
     fs::{read_to_string, write},
     process::Command,
@@ -137,5 +138,5 @@ fn update_lockfile() -> Result<()> {
 }
 
 fn enabled(key: &str) -> bool {
-    std::env::var(key).is_ok_and(|value| value != "0")
+    env::var(key).is_ok_and(|value| value != "0")
 }
